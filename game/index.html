@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>When the Mountain Calls — an ASCII roguelike</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #10141a; color: #d7dde6;
+    font-family: "DejaVu Sans Mono", "Courier New", monospace;
+  }
+  #game { max-width: 1240px; margin: 0 auto; padding: 10px 14px 14px; }
+  header { display: flex; align-items: baseline; gap: 14px; border-bottom: 2px solid #3a4452; padding-bottom: 6px; }
+  header h1 { margin: 0; font-size: 22px; letter-spacing: 3px; color: #f2c14e; }
+  header .sub { font-size: 12px; color: #8b98a9; }
+  .layout { display: flex; gap: 14px; margin-top: 10px; align-items: flex-start; }
+  .mapwrap { flex: 0 0 auto; }
+  pre.map {
+    margin: 0; padding: 8px 10px; background: #0a0e13; border: 1px solid #3a4452;
+    font-size: 15px; line-height: 1.12; letter-spacing: 0; white-space: pre;
+  }
+  pre.map span { white-space: pre; }
+  .legend { font-size: 11px; color: #8b98a9; margin-top: 6px; max-width: 640px; line-height: 1.5; }
+  aside.panel { flex: 1 1 auto; min-width: 330px; font-size: 13px; line-height: 1.45; }
+  aside.panel section { border: 1px solid #3a4452; background: #161c25; padding: 8px 10px; margin-bottom: 8px; }
+  aside.panel h2 { margin: 0 0 4px; font-size: 11px; letter-spacing: 2px; color: #7fb3d5; }
+  aside.panel p { margin: 0; }
+  aside.panel .log { color: #b9c4d1; font-size: 12px; }
+  .banner {
+    margin-top: 10px; padding: 8px 12px; font-size: 13px; line-height: 1.5;
+    border: 1px solid #3a4452; background: #1a2230;
+  }
+  .banner .choice { color: #f2c14e; }
+  .banner.encounter { border-color: #c0392b; background: #2a1613; }
+  .banner.changed { border-color: #7fb3d5; background: #12202e; }
+  .banner.won { border-color: #27ae60; background: #12291a; font-size: 15px; }
+  .banner.dead { border-color: #c0392b; background: #2a1613; font-size: 15px; }
+  footer { margin-top: 10px; font-size: 12px; color: #8b98a9; line-height: 1.6; border-top: 1px solid #3a4452; padding-top: 8px; }
+  footer .credits { color: #6b7a8c; }
+  .titlecard {
+    position: fixed; inset: 0; background: rgba(10, 14, 19, 0.92);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; z-index: 10; padding: 20px;
+  }
+  .titlecard h1 { color: #f2c14e; letter-spacing: 4px; font-size: 34px; margin: 0 0 12px; }
+  .titlecard p { font-size: 15px; line-height: 1.7; max-width: 640px; }
+  .titlecard .press { color: #f2c14e; font-size: 16px; margin-top: 18px; }
+  /* Map glyph colours */
+  .p-player { color: #f2c14e; font-weight: bold; }
+  .p-wall { color: #5a6a7d; }
+  .p-rock { color: #8a8f98; }
+  .p-snow { color: #cfe8ff; }
+  .p-ice { color: #6fd3ff; }
+  .p-chasm { color: #3d5a73; }
+  .p-rubble { color: #b06a3b; font-weight: bold; }
+  .p-floor { color: #4d5a68; }
+  .p-quest { color: #ffd700; font-weight: bold; }
+  .p-shrine { color: #c39bd3; font-weight: bold; }
+  .p-hut { color: #58d68d; font-weight: bold; }
+  .p-gear { color: #f39c12; font-weight: bold; }
+  .p-foe { color: #e74c3c; font-weight: bold; }
+  .p-beast { color: #ff2d55; font-weight: bold; }
+  .p-fog { color: #1c232e; }
+</style>
+</head>
+<body>
+<div id="game"></div>
+<noscript><p style="padding:20px;font-family:monospace">When the Mountain Calls needs JavaScript to play.</p></noscript>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
